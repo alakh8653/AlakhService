@@ -20,6 +20,7 @@ class ServiceModel extends ServiceEntity {
     super.pickupFee,
     super.shopVerified,
     super.distanceKm,
+    super.shopName,
   });
 
   /// This listing with its shop's rating (reviews are of the shop that does the work).
@@ -42,6 +43,7 @@ class ServiceModel extends ServiceEntity {
         pickupFee: pickupFee,
         shopVerified: verified ?? shopVerified,
         distanceKm: distanceKm,
+        shopName: shopName,
       );
 
   /// Reads a service_catalog listing. Prices arrive in paise (`price_cents`).
@@ -66,6 +68,7 @@ class ServiceModel extends ServiceEntity {
       rating: ratedBy > 0 ? ((json['shop_rating'] as num?) ?? 0).toDouble() : 0,
       reviewCount: ratedBy,
       distanceKm: (json['distance_km'] as num?)?.toDouble(),
+      shopName: (json['shop_name'] as String?)?.trim().isEmpty ?? true ? null : (json['shop_name'] as String).trim(),
       tags: tags,
       shopId: json['shop_id'] as String?,
       durationMinutes: duration,

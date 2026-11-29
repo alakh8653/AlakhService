@@ -41,6 +41,9 @@ class ServiceEntity extends Equatable {
   /// How far the shop is from the customer, in km, when the search knew where they are.
   final double? distanceKm;
 
+  /// The name of the shop doing the work, so the same service at two shops can be told apart.
+  final String? shopName;
+
   const ServiceEntity({
     required this.id,
     required this.name,
@@ -60,6 +63,7 @@ class ServiceEntity extends Equatable {
     this.pickupFee = 0,
     this.shopVerified = false,
     this.distanceKm,
+    this.shopName,
   });
 
   /// The extra charge for delivering it in [mode].

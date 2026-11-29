@@ -91,6 +91,7 @@ class ServiceListingResponse(BaseModel):
     # How customers rate the shop doing it, and (when the search was given a location) how far it is.
     shop_rating: float = 0.0
     shop_rating_count: int = 0
+    shop_name: Optional[str] = None
     distance_km: Optional[float] = None
 
     @field_validator("service_modes", mode="before")

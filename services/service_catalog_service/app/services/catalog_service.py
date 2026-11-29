@@ -89,6 +89,17 @@ class CatalogService:
             shop_listed=shop_listed,
             created_at=datetime.now(timezone.utc),
         )
+        # A new service shows its shop's name, place and rating at once, like the shop's other services;
+        # shop_service's next listing sync would bring them anyway.
+        sibling = (
+            await db.execute(select(ServiceListing).where(ServiceListing.shop_id == data.shop_id).limit(1))
+        ).scalar_one_or_none()
+        if sibling is not None:
+            service.shop_name = sibling.shop_name
+            service.shop_latitude = sibling.shop_latitude
+            service.shop_longitude = sibling.shop_longitude
+            service.shop_rating = sibling.shop_rating
+            service.shop_rating_count = sibling.shop_rating_count
         db.add(service)
         await db.flush()
 
@@ -209,9 +220,13 @@ class CatalogService:
         longitude: Optional[float],
         rating: Optional[float],
         rating_count: Optional[int],
+        name: Optional[str] = None,
     ) -> None:
-        """Where a shop is and how it is rated, on each of its services (for filters and sorting)."""
+        """Where a shop is, how it is rated and what it is called, on each of its services (for filters, sorting
+        and search results)."""
         values = {"shop_latitude": latitude, "shop_longitude": longitude}
+        if name:
+            values["shop_name"] = name
         if rating is not None:
             values["shop_rating"] = round(float(rating), 2)
         if rating_count is not None:

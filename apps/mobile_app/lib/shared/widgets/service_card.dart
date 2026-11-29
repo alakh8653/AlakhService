@@ -100,6 +100,15 @@ class ServiceCard extends StatelessWidget {
                               ),
                           ],
                         ),
+                        if (service.shopName case final shop?) ...[
+                          const SizedBox(height: 2),
+                          Text(
+                            shop,
+                            style: AppTextStyles.body2.themed(context),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ],
                         if (service.shopVerified) ...[
                           const SizedBox(height: 2),
                           const VerifiedBadge(),

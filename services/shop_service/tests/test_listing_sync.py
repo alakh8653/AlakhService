@@ -15,10 +15,12 @@ class FakeReporter:
     def __init__(self):
         self.sent = []
         self.types = {}
+        self.facts = {}
 
     async def sync_listing(self, shop_id, listed, category=None, extra_categories=None, facts=None):
         self.sent.append((shop_id, listed))
         self.types[shop_id] = [category, *extra_categories]
+        self.facts[shop_id] = facts
 
 
 @pytest.mark.asyncio
@@ -50,6 +52,8 @@ async def test_each_shop_is_listed_only_while_approved_and_switched_on():
     assert reporter.types["new"] == ["salon", "beauty", "spa"]
     assert reporter.types["live"] == ["salon"]
     assert sorted(reporter.sent) == [("live", True), ("new", False), ("off", False)]
+    # Search results show which shop does the work.
+    assert reporter.facts["live"]["name"] == "Live"
     await engine.dispose()
 
 

@@ -1,7 +1,7 @@
 from typing import List, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.discovery import MODES, SORTS, Discovery
@@ -159,6 +159,7 @@ async def update_service(
 
 
 class ShopFacts(BaseModel):
+    name: Optional[str] = Field(None, max_length=200)
     latitude: Optional[float] = None
     longitude: Optional[float] = None
     rating: Optional[float] = None
@@ -184,7 +185,9 @@ async def set_shop_listing(shop_id: str, data: ShopListing, db: AsyncSession = D
         await catalog_service.set_shop_category(db, shop_id, data.category, data.extra_categories)
     if data.facts is not None:
         f = data.facts
-        await catalog_service.set_shop_facts(db, shop_id, f.latitude, f.longitude, f.rating, f.rating_count)
+        await catalog_service.set_shop_facts(
+            db, shop_id, f.latitude, f.longitude, f.rating, f.rating_count, name=f.name
+        )
     return {
         "shop_id": shop_id,
         "listed": data.listed,

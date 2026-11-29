@@ -496,7 +496,8 @@ class _BookingPageState extends State<BookingPage> {
     if (viewBookings == true) {
       ShellNavigation.show(context, ShellTab.bookings);
     } else {
-      navigator.pop();
+      // Back to where the booking started; never off the app's first screen.
+      await navigator.maybePop();
     }
   }
 

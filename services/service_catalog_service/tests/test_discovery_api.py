@@ -114,3 +114,20 @@ def test_distance_is_the_great_circle_distance():
     # Mumbai CST to Pune station is about 120 km as the crow flies.
     assert distance_km(18.9398, 72.8355, 18.5289, 73.8744) == pytest.approx(119, abs=3)
     assert distance_km(18.5, 73.8, 18.5, 73.8) == 0
+
+
+@pytest.mark.asyncio
+async def test_results_name_the_shop_and_a_new_service_has_it_at_once(client, internal):  # noqa: F811
+    await seed(client, internal)
+    named = {**FACTS["shop-1"], "name": "Glow Salon"}
+    resp = await client.post("/internal/shops/shop-1/listing", json={"listed": True, "facts": named}, headers=internal)
+    assert resp.status_code == 200
+    found = (await client.get("/api/v1/services/search", params={"q": "haircut"})).json()
+    by_name = {s["name"]: s["shop_name"] for s in found}
+    # The same kind of service at two shops can be told apart; a shop that never sent its name shows none.
+    assert by_name == {"Haircut": "Glow Salon", "Haircut deluxe": None}
+    # A service added later carries its shop's name, place and rating straight away.
+    body = {"shop_id": "shop-1", "name": "Head massage", "price_cents": 20000}
+    new = await client.post("/api/v1/services", json=body, headers=auth(OWNERS["shop-1"]))
+    assert new.status_code == 201
+    assert (new.json()["shop_name"], new.json()["shop_rating"]) == ("Glow Salon", 4.6)

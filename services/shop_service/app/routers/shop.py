@@ -149,12 +149,14 @@ async def update_shop(
                 )
         was_categories = shop_categories(shop)
         was_place = (shop.latitude, shop.longitude)
+        was_name = shop.name
         await _keep_credentials_honest(db, shop, changes, caller)
         shop = await shop_service.update_shop(db, shop_id, data)
         categories = shop_categories(shop)
         moved = (shop.latitude, shop.longitude) != was_place
-        # Switched on or off, a new type of work, or moved (nearest-first and distance filters).
-        if is_public(shop) != was_public or categories != was_categories or moved:
+        # Switched on or off, a new type of work, moved (nearest-first and distance filters) or renamed (the
+        # name on search results).
+        if is_public(shop) != was_public or categories != was_categories or moved or shop.name != was_name:
             background.add_task(
                 reporter.sync_listing,
                 shop.id,

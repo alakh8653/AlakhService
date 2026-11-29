@@ -39,6 +39,7 @@ class FakeReporter:
     async def sync_listing(self, shop_id, listed, category=None, extra_categories=None, facts=None):
         self.listings.append((shop_id, listed))
         self.sent_categories = (category, extra_categories)
+        self.sent_facts = facts
 
 
 async def no_bookings_to_cancel(shop_id, because="removed"):
@@ -694,5 +695,10 @@ async def test_an_approved_shop_changing_types_tells_the_catalog_all_of_them(cli
     assert reporter.listings == [(shop["id"], True)]
     assert reporter.sent_categories == ("electrical", ["plumbing"])
     reporter.listings.clear()
+    # A new name is sent too: search results show it.
     await client.put(url, json={"name": "Ravi Works"}, headers=OWNER)
+    assert reporter.listings == [(shop["id"], True)]
+    assert reporter.sent_facts["name"] == "Ravi Works"
+    reporter.listings.clear()
+    await client.put(url, json={"description": "Wiring and repairs"}, headers=OWNER)
     assert reporter.listings == []

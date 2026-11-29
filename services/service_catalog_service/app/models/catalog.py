@@ -52,6 +52,8 @@ class ServiceListing(Base):
     shop_longitude = Column(Float, nullable=True)
     shop_rating = Column(Float, default=0.0, server_default="0", nullable=False)
     shop_rating_count = Column(Integer, default=0, server_default="0", nullable=False)
+    # The shop's name, shown on search results so customers can tell the same service at two shops apart.
+    shop_name = Column(String(200), nullable=True)
 
 
 class ServiceTag(Base):

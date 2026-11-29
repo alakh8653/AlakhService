@@ -117,8 +117,9 @@ class Reporter:
 
 
 def listing_facts(shop) -> dict:
-    """What service_catalog filters and sorts a shop's services by: where it is and how it is rated."""
+    """What service_catalog shows and sorts a shop's services by: its name, where it is and how it is rated."""
     return {
+        "name": shop.name,
         "latitude": shop.latitude,
         "longitude": shop.longitude,
         "rating": float(shop.rating_avg or 0),

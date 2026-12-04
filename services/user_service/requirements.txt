@@ -1,5 +1,5 @@
 fastapi==0.165.0
-uvicorn[standard]==0.54.0
+uvicorn[standard]==0.55.0
 sqlalchemy[asyncio]==2.1.9
 asyncpg==0.32.0
 alembic==1.20.1
@@ -8,7 +8,7 @@ pydantic-settings==2.16.3
 PyJWT[crypto]==2.15.1
 redis==8.2.0
 python-multipart==0.0.34
-httpx==0.28.1
+httpx==0.29.0
 structlog==26.1.0
 aiosqlite==0.22.1
 pytest==9.2.0
